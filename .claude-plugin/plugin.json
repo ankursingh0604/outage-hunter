@@ -1,0 +1,25 @@
+{
+  "name": "outage-hunter",
+  "description": "Find the code and config patterns behind real public outages. Every finding cites the postmortem of a company that already shipped that pattern.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ankursingh0604"
+  },
+  "homepage": "https://github.com/ankursingh0604/outage-hunter",
+  "repository": "https://github.com/ankursingh0604/outage-hunter",
+  "license": "MIT",
+  "keywords": [
+    "sre",
+    "reliability",
+    "postmortem",
+    "outage",
+    "premortem",
+    "kubernetes",
+    "migrations"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}

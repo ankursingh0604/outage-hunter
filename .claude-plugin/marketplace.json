@@ -1,0 +1,12 @@
+{
+  "name": "outage-hunter",
+  "description": "OutageHunter: an outage-pattern skill pack where every finding cites a real postmortem.",
+  "owner": { "name": "ankursingh0604" },
+  "plugins": [
+    {
+      "name": "outage-hunter",
+      "source": "./",
+      "description": "Scan a repo for the patterns behind real public outages (retry storms, missing timeouts, risky migrations, leap-day bugs, Kubernetes and CI failure modes)."
+    }
+  ]
+}
