@@ -1,0 +1,251 @@
+{
+  "$comment": "Every incident here was checked by hand against its source. Summaries are paraphrased, never copied. 'evidence' records what the source says that supports each claim, so reviewers can re-check it. Do not add an incident you have not read.",
+  "incidents": [
+    {
+      "id": "gcp-2025-06-12",
+      "company": "Google Cloud",
+      "date": "2025-06-12",
+      "title": "Service Control outage across Google Cloud",
+      "url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+      "kind": "official postmortem",
+      "summary": "A policy change with blank fields replicated to every region within seconds and crashed Service Control. The new code path had no error handling and no feature flag. When tasks restarted they lacked randomized exponential backoff, so the restart created a herd effect on the infrastructure they depend on, which slowed recovery in us-central1.",
+      "evidence": [
+        "States the metadata 'was replicated globally within seconds'.",
+        "States the code 'did not have appropriate error handling nor was it feature flag protected'.",
+        "States Service Control 'did not have the appropriate randomized exponential backoff implemented' and describes a 'herd effect'."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "aws-2021-12-07",
+      "company": "AWS",
+      "date": "2021-12-07",
+      "title": "US-EAST-1 internal network congestion",
+      "url": "https://aws.amazon.com/message/12721/",
+      "kind": "official postmortem",
+      "summary": "An automated scaling activity made a large number of clients on AWS's internal network behave unexpectedly. The surge of connections overwhelmed the devices linking the internal and main networks, and the resulting delays caused even more connection attempts and retries. A latent issue stopped the clients from backing off adequately.",
+      "evidence": [
+        "Describes a surge of connection activity that overwhelmed networking devices.",
+        "Says congestion delays caused more connection attempts and retries.",
+        "Says a latent issue prevented clients' back-off behavior from working during the event."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "github-2026-08-17",
+      "company": "GitHub",
+      "date": "2026-08-17",
+      "title": "The August 17 outage, and the work ahead",
+      "url": "https://github.blog/news-insights/company-news/the-august-17-outage-and-the-work-ahead/",
+      "kind": "official postmortem",
+      "summary": "A critical infrastructure component in GitHub's Central US data center failed to scale. Errors in dependent services triggered a client-side retry loop that increased traffic during recovery, and GitHub had to stop that behavior before it could restore traffic. The first remediation listed is consistent retry limits, retry budgets and variable timeouts between services.",
+      "evidence": [
+        "States 'Errors in those services triggered a client-side retry loop that increased traffic during recovery.'",
+        "Lists 'consistent retry limits, retry budgets, and variable timeouts' as remediation.",
+        "Does not mention jitter, so OutageHunter never cites it for the jitter rule."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "slack-2022-02-22",
+      "company": "Slack",
+      "date": "2022-02-22",
+      "title": "Slack's incident on 2-22-22",
+      "url": "https://slack.engineering/slacks-incident-on-2-22-22/",
+      "kind": "official postmortem",
+      "summary": "Restarts removed memcached nodes and replaced them with empty ones. Because one cache miss meant querying every database shard, database read load grew superlinearly with the miss rate. Automated retries added to the load, and at peak traffic the system tipped into a cascading failure.",
+      "evidence": [
+        "Says replacement cache nodes start empty.",
+        "Says database read load 'increased superlinearly' with the percentage of cache misses.",
+        "Says 'automated retries still contributed to the load on the system'."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "cloudflare-2019-07-02",
+      "company": "Cloudflare",
+      "date": "2019-07-02",
+      "title": "Details of the Cloudflare outage on July 2, 2019",
+      "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+      "kind": "official postmortem",
+      "summary": "A new WAF rule contained a regular expression ending in .*(?:.*=.*), which backtracks catastrophically. The rule change was pushed to every server worldwide at once, without a staged rollout, and CPU hit 100% across Cloudflare's network.",
+      "evidence": [
+        "Names the .*(?:.*=.*) part of the regex as the source of the problem and explains catastrophic backtracking.",
+        "Lists that the process 'allowed a non-emergency rule change to go globally into production without a staged rollout'."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "crowdstrike-2024-07-19",
+      "company": "CrowdStrike",
+      "date": "2024-07-19",
+      "title": "Falcon content update preliminary post incident report",
+      "url": "https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/",
+      "kind": "official postmortem",
+      "summary": "A Rapid Response Content update (Channel File 291) crashed Windows hosts running Falcon sensor 7.11 and above that were online during a 78-minute window. CrowdStrike committed to a staggered deployment strategy for this content, starting with a canary deployment.",
+      "evidence": [
+        "Scopes impact to Windows hosts on sensor 7.11+ online from 04:09 to 05:27 UTC on July 19, 2024.",
+        "Commits to 'Implement a staggered deployment strategy for Rapid Response Content', starting with a canary deployment."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "basecamp-2018-11-09",
+      "company": "Basecamp",
+      "date": "2018-11-09",
+      "title": "Postmortem on the read-only outage of Basecamp on November 9th, 2018",
+      "url": "https://signalvnoise.com/svn3/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+      "kind": "official postmortem",
+      "summary": "Basecamp 3 was stuck in read-only mode for almost five hours because the IDs on its busiest table hit 2,147,483,647, the largest value a signed 32-bit integer can hold.",
+      "evidence": [
+        "States the database 'hit the ceiling of 2,147,483,647' on the events table.",
+        "States Basecamp 3 was read-only for almost five hours."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "gocardless-lock-queue",
+      "company": "GoCardless",
+      "date": null,
+      "title": "Zero-downtime Postgres migrations: the hard parts",
+      "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/",
+      "kind": "engineering write-up of a real outage",
+      "summary": "A migration that added foreign keys needed an ACCESS EXCLUSIVE lock and queued behind a long-running read. Every later query on the table queued behind the migration, and the API went down for about 15 seconds, even though the migration itself took a few hundred milliseconds. The post recommends setting lock_timeout in migrations.",
+      "evidence": [
+        "Describes about 15 seconds of unexpected API downtime during a migration.",
+        "Explains the lock queue: queries waited behind the migration, which waited behind a long read.",
+        "Recommends setting lock_timeout so a migration aborts instead of taking the app down."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "azure-2012-02-29",
+      "company": "Microsoft Azure",
+      "date": "2012-02-29",
+      "title": "Summary of Windows Azure service disruption on Feb 29th, 2012",
+      "url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/",
+      "kind": "official postmortem",
+      "summary": "Azure's guest agent computed a certificate's valid-to date by taking the current date and adding one to the year. On leap day that produced February 29, 2013, an invalid date, so certificate creation failed and the disruption spread.",
+      "evidence": [
+        "States the agent 'calculated the valid-to date by simply taking the current date and adding one to its year'.",
+        "States this produced February 29, 2013, an invalid date that made certificate creation fail."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "cloudflare-2017-01-01",
+      "company": "Cloudflare",
+      "date": "2017-01-01",
+      "title": "How and why the leap second affected Cloudflare DNS",
+      "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+      "kind": "official postmortem",
+      "summary": "During the 2016-2017 leap second the wall clock stepped backwards. Cloudflare's DNS service measured an upstream round-trip time by subtracting two wall-clock readings, got a negative number, and passed it to rand.Int63n, which panics on negative input.",
+      "evidence": [
+        "Names the belief that 'time cannot go backwards' as the root cause.",
+        "Explains rtt could be negative and that rand.Int63n panics on a negative argument.",
+        "Advises checking whether the difference between two non-monotonic timestamps is negative."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "reddit-2023-03-14",
+      "company": "Reddit",
+      "date": "2023-03-14",
+      "title": "You Broke Reddit: The Pi-Day Outage",
+      "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+      "kind": "official postmortem",
+      "summary": "After a Kubernetes 1.24 upgrade, Calico route reflectors still selected nodes with the label node-role.kubernetes.io/master. Kubernetes had renamed that label to control-plane and dropped the old one, so the selector matched nothing and Reddit went down for hours.",
+      "evidence": [
+        "Postmortem posted on r/RedditEng by Reddit's infrastructure team.",
+        "The route reflectors' nodeSelector and peerSelector targeted node-role.kubernetes.io/master, which no longer existed after the upgrade.",
+        "reddit.com blocks automated readers, so this was checked through the quotes in https://geek-cookbook.funkypenguin.co.nz/blog/2023/03/24/post-mortem-reddit-pi-day-kube-1.25/ ."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "bluematador-2019-06",
+      "company": "Blue Matador",
+      "date": "2019-06-15",
+      "title": "Post Mortem: Kubernetes Node OOM",
+      "url": "https://bluematador.com/blog/post-mortem-kubernetes-node-oom",
+      "kind": "official postmortem",
+      "summary": "Kubernetes nodes ran out of memory and went unhealthy. The authors found the memory-hungry logging pods had no resource requests or limits, and fixed it by adding them.",
+      "evidence": [
+        "Author writes they had not specified any resource requests or limits.",
+        "The fix added requests and a memory limit to the pods."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "zalando-liveness-probes",
+      "company": "Zalando (Henning Jacobs)",
+      "date": "2019-09-28",
+      "title": "Kubernetes Liveness Probes are Dangerous",
+      "url": "https://srcco.de/posts/kubernetes-liveness-probes-are-dangerous.html",
+      "kind": "practitioner write-up citing real incidents",
+      "summary": "Drawing on incidents at Zalando, the author warns that liveness probes which depend on external services cause cascading failures: one database hiccup restarts every container. He advises never giving the liveness and readiness probes the same spec.",
+      "evidence": [
+        "Warns that liveness probes with an external dependency are 'the worst situation leading to cascading failures'.",
+        "Advises not to set the same specification for the liveness and readiness probes."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "valtown-connection-pool",
+      "company": "Val Town",
+      "date": null,
+      "title": "Post-mortem: Exhausted host connection pool",
+      "url": "https://blog.val.town/blog/post-mortem-exhausted-host-connection-pool",
+      "kind": "official postmortem",
+      "summary": "Deadlocked queries held database connections forever because the connection pool had no query timeouts, so the stuck connections permanently filled the pool and the service was down for almost seven hours. The fix added timeouts to pool queries.",
+      "evidence": [
+        "States the pool 'lacked query timeouts and these locked connections permanently occupied slots'.",
+        "States the team 'added timeouts to pool queries'."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "codecov-2021-04",
+      "company": "Codecov",
+      "date": "2021-04-15",
+      "title": "April 2021 post-mortem (Bash Uploader compromise)",
+      "url": "https://about.codecov.io/apr-2021-post-mortem/",
+      "kind": "official postmortem",
+      "summary": "An attacker modified Codecov's Bash Uploader script at its download location, and CI pipelines that fetched and ran it executed the malicious version. Codecov's own review calls curl-pipe-to-bash convenient but 'rife with security issues' and moved to a checksum-verifiable, signed uploader.",
+      "evidence": [
+        "States the modified uploader was served directly to end users.",
+        "Calls curl pipe to bash 'rife with security issues'.",
+        "Describes SHASUM verification and a signed binary uploader as the fix."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "tj-actions-2025-03",
+      "company": "tj-actions/changed-files",
+      "date": "2025-03-14",
+      "title": "GHSA-mrrh-fwg8-r2c3: tj-actions/changed-files compromise (CVE-2025-30066)",
+      "url": "https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3",
+      "kind": "security advisory",
+      "summary": "Attackers retroactively moved several version tags of a popular GitHub Action to a malicious commit, so every workflow that referenced those tags ran it and leaked CI secrets into build logs. Workflows pinned to a full commit SHA of a clean version were not affected.",
+      "evidence": [
+        "Advisory states attackers 'retroactively modified multiple version tags to reference a malicious commit'.",
+        "CISA alert (https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066) confirms secrets such as access keys and tokens were exposed."
+      ],
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "aws-2019-08-23",
+      "company": "AWS",
+      "date": "2019-08-23",
+      "title": "Summary of the Amazon EC2 and Amazon EBS service event in the Tokyo (AP-NORTHEAST-1) Region",
+      "url": "https://aws.amazon.com/message/56489/",
+      "kind": "official postmortem",
+      "summary": "A cooling-control failure overheated servers in part of a single Availability Zone in Tokyo, impairing EC2 instances and EBS volumes there. AWS reports that customers running across multiple Availability Zones were able to maintain availability.",
+      "evidence": [
+        "Describes cooling failure in a portion of a single Availability Zone.",
+        "Says customers running across multiple AZs maintained availability, and recommends multi-AZ for high availability."
+      ],
+      "verified": "2026-12-12"
+    }
+  ]
+}
