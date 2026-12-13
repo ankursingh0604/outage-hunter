@@ -1,0 +1,64 @@
+name: OutageHunter
+description: Find the code and config patterns behind real public outages. Every finding cites a real postmortem.
+author: OutageHunter contributors
+branding:
+  icon: alert-triangle
+  color: red
+
+inputs:
+  path:
+    description: Files or folders to scan, separated by spaces.
+    default: '.'
+  fail-on:
+    description: Fail the job if any finding is at or above this severity (high, medium, low, none).
+    default: high
+  min-severity:
+    description: Only report findings at or above this severity (low, medium, high).
+    default: low
+  sarif:
+    description: Write outage-hunter.sarif so you can upload it to GitHub code scanning.
+    default: 'false'
+  summary:
+    description: Add a findings table to the job summary.
+    default: 'true'
+
+outputs:
+  findings:
+    description: Number of findings at or above min-severity.
+    value: ${{ steps.scan.outputs.findings }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check Node.js
+      shell: bash
+      run: |
+        if ! command -v node >/dev/null 2>&1; then
+          echo "::error::OutageHunter needs Node.js 18+. Add actions/setup-node before this step."
+          exit 2
+        fi
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        OH_BIN: ${{ github.action_path }}/bin/outage-hunter.js
+        OH_PATHS: ${{ inputs.path }}
+        OH_FAIL_ON: ${{ inputs.fail-on }}
+        OH_MIN: ${{ inputs.min-severity }}
+        OH_SARIF: ${{ inputs.sarif }}
+        OH_SUMMARY: ${{ inputs.summary }}
+      run: |
+        set -u
+        read -r -a paths <<< "$OH_PATHS"
+        node "$OH_BIN" scan "${paths[@]}" --min-severity "$OH_MIN" --format json --fail-on none -o "$RUNNER_TEMP/outage-hunter.json"
+        count=$(node -e "console.log(require(process.argv[1]).findings.length)" "$RUNNER_TEMP/outage-hunter.json")
+        echo "findings=$count" >> "$GITHUB_OUTPUT"
+        if [ "$OH_SUMMARY" = "true" ]; then
+          node "$OH_BIN" render "$RUNNER_TEMP/outage-hunter.json" --format markdown >> "$GITHUB_STEP_SUMMARY" 2>/dev/null \
+            || node "$OH_BIN" scan "${paths[@]}" --min-severity "$OH_MIN" --format markdown --fail-on none >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if [ "$OH_SARIF" = "true" ]; then
+          node "$OH_BIN" scan "${paths[@]}" --min-severity "$OH_MIN" --format sarif --fail-on none -o outage-hunter.sarif
+        fi
+        node "$OH_BIN" scan "${paths[@]}" --min-severity "$OH_MIN" --fail-on "$OH_FAIL_ON" --color

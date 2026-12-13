@@ -1,0 +1,22 @@
+name: False positive
+description: OutageHunter flagged code that is actually fine.
+labels: [false-positive]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: retry-without-jitter
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code that was flagged
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is safe

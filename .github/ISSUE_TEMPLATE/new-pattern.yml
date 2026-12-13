@@ -1,0 +1,25 @@
+name: Suggest an outage pattern
+description: A public postmortem whose root cause shows up in code or config we could detect.
+labels: [new-pattern]
+body:
+  - type: input
+    id: postmortem
+    attributes:
+      label: Link to the public postmortem
+      description: The company's own write-up is best. News articles alone are not enough.
+    validations:
+      required: true
+  - type: textarea
+    id: pattern
+    attributes:
+      label: The pattern in code or config
+      description: What would the bad code look like? A short snippet helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Where the postmortem says so
+      description: Paraphrase the part of the postmortem that ties the outage to this pattern.
+    validations:
+      required: true
