@@ -1,0 +1,53 @@
+{
+  "name": "outage-hunter",
+  "version": "0.1.0",
+  "description": "Find the code and config patterns behind real public outages. Every finding cites the postmortem of a company that already shipped that pattern.",
+  "keywords": [
+    "sre",
+    "reliability",
+    "postmortem",
+    "outage",
+    "static-analysis",
+    "linter",
+    "kubernetes",
+    "retry",
+    "migrations",
+    "agent-skills",
+    "claude-code"
+  ],
+  "homepage": "https://github.com/ankursingh0604/outage-hunter#readme",
+  "bugs": "https://github.com/ankursingh0604/outage-hunter/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankursingh0604/outage-hunter.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "outage-hunter": "bin/outage-hunter.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "docs": "node scripts/gen-docs.js",
+    "check-docs": "node scripts/gen-docs.js --check",
+    "check-links": "node scripts/check-links.js",
+    "demo": "node bin/outage-hunter.js scan examples/demo-app --fail-on none",
+    "vendor": "node scripts/vendor-yaml.js"
+  }
+}

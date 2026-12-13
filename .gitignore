@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+outage-hunter-report.html
+outage-hunter.sarif
+outage-hunter-findings.json
+outage-hunter-cli.json
+.DS_Store
